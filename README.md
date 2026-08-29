@@ -10,9 +10,7 @@ Sistema de prompts encadenados para el onboarding técnico de desarrolladores/as
 
 ## Abrir en Google Colab
 
-Reemplazá `usuario/repo` por la ruta real de este repositorio:
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/usuario/repo/blob/main/TutorIA_Dev_EntregaFinal.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1_GP8BX8lvuvHpYF21TWa-23vk9lue0cO?usp=sharing)
 
 ## Contenido de este repositorio
 
