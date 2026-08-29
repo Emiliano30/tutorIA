@@ -1,0 +1,116 @@
+# =============================================================================
+# .gitignore para TutorIA - Proyecto Python / Streamlit
+# =============================================================================
+
+# -------------------------------------
+# Variables de entorno y claves API
+# -------------------------------------
+.env
+.env.*
+!.env.example
+secrets.toml
+*.key
+*.pem
+
+# -------------------------------------
+# Streamlit
+# -------------------------------------
+.streamlit/secrets.toml
+
+# -------------------------------------
+# Python
+# -------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.so
+
+# Distribución / empaquetado
+build/
+dist/
+*.egg-info/
+*.egg
+MANIFEST
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# -------------------------------------
+# Jupyter Notebooks - checkpoints
+# -------------------------------------
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# -------------------------------------
+# Caché e índices
+# -------------------------------------
+.cache/
+*.cache
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.pyc
+
+# -------------------------------------
+# Logs y bases de datos temporales
+# -------------------------------------
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# -------------------------------------
+# Archivos del sistema operativo
+# -------------------------------------
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# -------------------------------------
+# IDEs y editores
+# -------------------------------------
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# -------------------------------------
+# Archivos de cobertura y testing
+# -------------------------------------
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# -------------------------------------
+# Archivos temporales y de salida
+# -------------------------------------
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+output/
+temp/
+tmp/
