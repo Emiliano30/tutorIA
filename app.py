@@ -10,6 +10,7 @@ globales del notebook original).
 
 import json
 import io
+import os
 import streamlit as st
 from openai import OpenAI
 
@@ -630,9 +631,13 @@ st.markdown(CSS, unsafe_allow_html=True)
 
 # ─── Estado inicial ────────────────────────────────────────────────────────────
 def init_state():
+    # Leer credenciales desde variables de entorno (configuradas en Streamlit Cloud)
+    groq_key = os.environ.get("GROQ_API_KEY", "")
+    hf_token = os.environ.get("HUGGINGFACEHUB_API_TOKEN", "")
+
     defaults = {
-        "groq_api_key":       "",
-        "hf_token":           "",
+        "groq_api_key":       groq_key,
+        "hf_token":           hf_token,
         "client":             None,
         "preguntas":          [],
         "respuestas":         {},
@@ -650,6 +655,13 @@ def init_state():
     for k, v in defaults.items():
         if k not in st.session_state:
             st.session_state[k] = v
+
+    # Inicializar el cliente Groq automáticamente si la key está disponible
+    if st.session_state.get("client") is None and st.session_state.get("groq_api_key"):
+        st.session_state.client = OpenAI(
+            api_key=st.session_state.groq_api_key,
+            base_url="https://api.groq.com/openai/v1",
+        )
 
 init_state()
 
@@ -670,7 +682,7 @@ TEMAS_LEGIBLES = {
 def call_llm(system_prompt: str, user_prompt: str, temperature: float = 0.3, etapa: str = None) -> str:
     """Única puerta de entrada al modelo. Cuenta llamadas para medir costos."""
     if st.session_state.client is None:
-        st.error("⚠️ Configurá tu Groq API key en el sidebar antes de continuar.")
+        st.error("⚠️ La variable de entorno GROQ_API_KEY no está configurada en Streamlit Cloud.")
         st.stop()
 
     response = st.session_state.client.chat.completions.create(
@@ -860,44 +872,27 @@ with st.sidebar:
         unsafe_allow_html=True,
     )
 
-    st.markdown('<div class="sidebar-section">🔑 API Keys</div>', unsafe_allow_html=True)
-
-    groq_key = st.text_input(
-        "Groq API Key",
-        type="password",
-        placeholder="gsk_...",
-        value=st.session_state.groq_api_key,
-        help="Obtené tu key gratuita en console.groq.com",
-    )
-    if groq_key != st.session_state.groq_api_key:
-        st.session_state.groq_api_key = groq_key
-        if groq_key:
-            st.session_state.client = OpenAI(
-                api_key=groq_key,
-                base_url="https://api.groq.com/openai/v1",
-            )
-        else:
-            st.session_state.client = None
-
-    hf_tok = st.text_input(
-        "Hugging Face Token",
-        type="password",
-        placeholder="hf_...",
-        value=st.session_state.hf_token,
-        help="Necesario solo para la Etapa 4 (generación de imagen)",
-    )
-    if hf_tok != st.session_state.hf_token:
-        st.session_state.hf_token = hf_tok
-
-    # Estado de conexión
+    # Estado de conexión (las keys se cargan desde variables de entorno)
+    st.markdown('<div class="sidebar-section">🔌 Estado de conexión</div>', unsafe_allow_html=True)
     if st.session_state.client:
         st.markdown(
-            '<div class="alert alert-success" style="margin-top:12px;">✓ Groq conectado</div>',
+            '<div class="alert alert-success" style="margin-top:8px;">✓ Groq conectado</div>',
             unsafe_allow_html=True,
         )
     else:
         st.markdown(
-            '<div class="alert alert-warning" style="margin-top:12px;">⚠ Groq API key requerida</div>',
+            '<div class="alert alert-warning" style="margin-top:8px;">⚠ GROQ_API_KEY no configurada</div>',
+            unsafe_allow_html=True,
+        )
+
+    if st.session_state.hf_token:
+        st.markdown(
+            '<div class="alert alert-success" style="margin-top:8px;">✓ Hugging Face conectado</div>',
+            unsafe_allow_html=True,
+        )
+    else:
+        st.markdown(
+            '<div class="alert alert-warning" style="margin-top:8px;">⚠ HF token no configurado (Etapa 4)</div>',
             unsafe_allow_html=True,
         )
 
